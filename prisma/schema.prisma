@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Person {
+  id          String    @id @default(cuid())
+  firstName   String
+  lastName    String
+  maidenName  String?
+  gender      String?
+  birthDate   String?
+  deathDate   String?
+  birthPlace  String?
+  biography   String?
+  photoUrl    String?
+  isLiving    Boolean   @default(true)
+  isPrivate   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  parentLinks   ParentChild[] @relation("ChildSide")
+  childLinks    ParentChild[] @relation("ParentSide")
+  partnerships1 Partnership[] @relation("Partner1")
+  partnerships2 Partnership[] @relation("Partner2")
+}
+
+model ParentChild {
+  id       String  @id @default(cuid())
+  parentId String
+  childId  String
+  relType  String  @default("BIOLOGICAL")
+  parent   Person  @relation("ParentSide", fields: [parentId], references: [id], onDelete: Cascade)
+  child    Person  @relation("ChildSide", fields: [childId], references: [id], onDelete: Cascade)
+
+  @@unique([parentId, childId])
+  @@index([childId])
+  @@index([parentId])
+}
+
+model Partnership {
+  id         String  @id @default(cuid())
+  partner1Id String
+  partner2Id String
+  type       String  @default("MARRIAGE")
+  status     String  @default("CURRENT")
+  startDate  String?
+  endDate    String?
+  partner1   Person  @relation("Partner1", fields: [partner1Id], references: [id], onDelete: Cascade)
+  partner2   Person  @relation("Partner2", fields: [partner2Id], references: [id], onDelete: Cascade)
+
+  @@index([partner1Id])
+  @@index([partner2Id])
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
