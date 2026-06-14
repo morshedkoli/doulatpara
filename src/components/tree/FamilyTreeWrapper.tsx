@@ -8,26 +8,26 @@ function TreeSkeleton() {
   return (
     <div className="flex flex-col items-center justify-center h-full gap-6">
       <div
-        className="w-16 h-16 rounded-full animate-shimmer flex items-center justify-center"
-        style={{ borderRadius: "50%" }}
+        className="w-16 h-16 rounded-full animate-pulse flex items-center justify-center"
+        style={{ background: "#f0ede8" }}
       >
-        <TreeDeciduous className="w-8 h-8 opacity-30" style={{ color: "hsl(20, 15%, 30%)" }} />
+        <TreeDeciduous className="w-8 h-8 opacity-40" style={{ color: "#78716c" }} />
       </div>
       <div
-        className="text-sm animate-fade-in-up"
-        style={{ color: "hsl(20, 10%, 55%)", fontFamily: "Georgia, serif" }}
+        className="text-sm animate-pulse"
+        style={{ color: "#78716c", fontFamily: "system-ui,-apple-system,sans-serif" }}
       >
-        Growing the family tree…
+        Loading family tree…
       </div>
       <div className="flex gap-3">
-        <div className="w-24 h-3 rounded-full animate-shimmer" style={{ background: "hsl(40, 12%, 86%)" }} />
-        <div className="w-16 h-3 rounded-full animate-shimmer" style={{ background: "hsl(40, 12%, 86%)" }} />
+        <div className="w-24 h-3 rounded-full animate-pulse" style={{ background: "#e8e2da" }} />
+        <div className="w-16 h-3 rounded-full animate-pulse" style={{ background: "#e8e2da" }} />
       </div>
       <div className="flex flex-col items-center gap-2 mt-4">
-        <div className="w-40 h-16 rounded-xl animate-shimmer" style={{ background: "hsl(40, 12%, 88%)" }} />
-        <div className="flex gap-2 mt-2">
-          <div className="w-32 h-12 rounded-xl animate-shimmer" style={{ background: "hsl(40, 12%, 88%)" }} />
-          <div className="w-32 h-12 rounded-xl animate-shimmer" style={{ background: "hsl(40, 12%, 88%)" }} />
+        <div className="w-48 h-20 rounded-xl animate-pulse" style={{ background: "#ffffff", border: "1px solid #e8e2da" }} />
+        <div className="flex gap-3 mt-4">
+          <div className="w-48 h-20 rounded-xl animate-pulse" style={{ background: "#ffffff", border: "1px solid #e8e2da" }} />
+          <div className="w-48 h-20 rounded-xl animate-pulse" style={{ background: "#ffffff", border: "1px solid #e8e2da" }} />
         </div>
       </div>
     </div>

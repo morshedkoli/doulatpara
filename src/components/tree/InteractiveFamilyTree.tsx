@@ -93,7 +93,7 @@ export default function InteractiveFamilyTree({ data }: { data: TreeData }) {
   const treeRef = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState<ZoomState>({ scale: 1, tx: 40, ty: 0 });
   const zoomRef = useRef(zoom);
-  zoomRef.current = zoom;
+  useEffect(() => { zoomRef.current = zoom; }, [zoom]);
 
   useEffect(() => {
     const t = setTimeout(() => {

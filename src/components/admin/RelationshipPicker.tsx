@@ -13,7 +13,7 @@ interface PersonResult { id: string; firstName: string; lastName: string; birthD
 interface Props {
   personId: string;
   parents: (ParentChild & { parent: Person })[];
-  children: (ParentChild & { child: Person })[];
+  childLinks: (ParentChild & { child: Person })[];
   partnerships: (Partnership & { partner: Person })[];
 }
 
@@ -133,7 +133,7 @@ function RelSection({
   );
 }
 
-export default function RelationshipPicker({ personId, parents, children, partnerships }: Props) {
+export default function RelationshipPicker({ personId, parents, childLinks, partnerships }: Props) {
   async function handleAddParent(parentId: string) {
     try {
       await addParent({ childId: personId, parentId, relType: "BIOLOGICAL" });
@@ -203,7 +203,7 @@ export default function RelationshipPicker({ personId, parents, children, partne
       <RelSection
         title="Children"
         addLabel="Add Child"
-        items={children.map((c) => ({
+        items={childLinks.map((c) => ({
           id: c.id,
           label: `${c.child.firstName} ${c.child.lastName}`,
           sublabel: c.relType.toLowerCase(),

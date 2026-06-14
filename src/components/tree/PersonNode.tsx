@@ -117,7 +117,7 @@ const PersonNode = forwardRef<PersonNodeHandle, Props>(
     const childHandles = useRef<(PersonNodeHandle | null)[]>([]);
 
     const expandedRef = useRef(expanded);
-    expandedRef.current = expanded;
+    useEffect(() => { expandedRef.current = expanded; }, [expanded]);
 
     const onNodeToggle = useTreeZoom();
 
@@ -133,7 +133,7 @@ const PersonNode = forwardRef<PersonNodeHandle, Props>(
     }, [hierarchy, personId]);
 
     const visibleChildrenRef = useRef(visibleChildren);
-    visibleChildrenRef.current = visibleChildren;
+    useEffect(() => { visibleChildrenRef.current = visibleChildren; }, [visibleChildren]);
 
     const computePaths = useCallback(() => {
       if (!expandedRef.current || !containerRef.current || !cardRef.current) {
@@ -169,12 +169,12 @@ const PersonNode = forwardRef<PersonNodeHandle, Props>(
 
       setSvgSize({ w: containerRect.width, h: containerRect.height });
       setPaths(newPaths);
-    }, []);
+    }, [personId]);
 
     useEffect(() => {
       if (!expanded) {
-        setPaths([]);
-        return;
+        const t = setTimeout(() => setPaths([]), 0);
+        return () => clearTimeout(t);
       }
       const t = setTimeout(computePaths, 80);
       return () => clearTimeout(t);

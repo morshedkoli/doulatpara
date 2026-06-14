@@ -3,11 +3,12 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
 }
 
 model Person {
-  id          String    @id @default(cuid())
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
   firstName   String
   lastName    String
   maidenName  String?
@@ -29,35 +30,34 @@ model Person {
 }
 
 model ParentChild {
-  id       String  @id @default(cuid())
-  parentId String
-  childId  String
+  id       String  @id @default(auto()) @map("_id") @db.ObjectId
+  parentId String @db.ObjectId
+  childId  String @db.ObjectId
   relType  String  @default("BIOLOGICAL")
-  parent   Person  @relation("ParentSide", fields: [parentId], references: [id], onDelete: Cascade)
-  child    Person  @relation("ChildSide", fields: [childId], references: [id], onDelete: Cascade)
+  parent   Person  @relation("ParentSide", fields: [parentId], references: [id])
+  child    Person  @relation("ChildSide", fields: [childId], references: [id])
 
-  @@unique([parentId, childId])
   @@index([childId])
   @@index([parentId])
 }
 
 model Partnership {
-  id         String  @id @default(cuid())
-  partner1Id String
-  partner2Id String
+  id         String  @id @default(auto()) @map("_id") @db.ObjectId
+  partner1Id String @db.ObjectId
+  partner2Id String @db.ObjectId
   type       String  @default("MARRIAGE")
   status     String  @default("CURRENT")
   startDate  String?
   endDate    String?
-  partner1   Person  @relation("Partner1", fields: [partner1Id], references: [id], onDelete: Cascade)
-  partner2   Person  @relation("Partner2", fields: [partner2Id], references: [id], onDelete: Cascade)
+  partner1   Person  @relation("Partner1", fields: [partner1Id], references: [id])
+  partner2   Person  @relation("Partner2", fields: [partner2Id], references: [id])
 
   @@index([partner1Id])
   @@index([partner2Id])
 }
 
 model AdminUser {
-  id           String   @id @default(cuid())
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
   email        String   @unique
   passwordHash String
   createdAt    DateTime @default(now())

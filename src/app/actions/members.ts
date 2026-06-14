@@ -40,6 +40,12 @@ export async function updatePerson(id: string, formData: FormData) {
 
 export async function deletePerson(id: string) {
   await requireAdmin();
+  await db.parentChild.deleteMany({
+    where: { OR: [{ parentId: id }, { childId: id }] },
+  });
+  await db.partnership.deleteMany({
+    where: { OR: [{ partner1Id: id }, { partner2Id: id }] },
+  });
   await db.person.delete({ where: { id } });
   revalidatePath("/admin/members");
   revalidatePath("/api/tree");

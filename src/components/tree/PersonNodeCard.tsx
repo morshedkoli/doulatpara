@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useState } from "react";
+import Image from "next/image";
 import { ChevronDown, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import type { TreePerson } from "@/lib/tree-layout";
@@ -124,9 +125,11 @@ const PersonNodeCard = forwardRef<HTMLDivElement, Props>(
               transition={{ type: "spring", stiffness: 300, damping: 12 }}
               className="w-full h-full"
             >
-              <img
+              <Image
                 src={person.photoUrl}
                 alt={`${person.firstName} ${person.lastName}`}
+                width={48}
+                height={48}
                 className="w-full h-full rounded-full object-cover"
                 style={{
                   border: `2.5px solid ${style.ring}`,

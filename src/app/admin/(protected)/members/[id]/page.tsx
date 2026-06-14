@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { ArrowLeft, Trash2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import PersonForm from "@/components/admin/PersonForm";
 import RelationshipPicker from "@/components/admin/RelationshipPicker";
 import DeleteButton from "@/components/admin/DeleteButton";
@@ -80,7 +80,7 @@ export default async function MemberDetailPage({ params }: Props) {
           <RelationshipPicker
             personId={id}
             parents={parentLinks}
-            children={childLinks.map((c) => ({ ...c, child: c.child }))}
+            childLinks={childLinks.map((c) => ({ ...c, child: c.child }))}
             partnerships={partnerships}
           />
         </div>

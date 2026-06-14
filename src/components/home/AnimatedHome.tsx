@@ -15,23 +15,25 @@ function mulberry32(a: number) {
   };
 }
 
+/* ── Star particle data (module-level to avoid hydration mismatch) ── */
+const _starRng = mulberry32(42);
+const STAR_DATA: { x: number; y: number; size: number; d: number; o: number; hue: string }[] = [];
+for (let i = 0; i < 60; i++) {
+  STAR_DATA.push({
+    x: _starRng() * 100,
+    y: _starRng() * 100,
+    size: _starRng() * 2 + 0.5,
+    d: _starRng() * 50 + 15,
+    o: _starRng() * 0.4 + 0.05,
+    hue: `hsl(${38 + Math.floor(_starRng() * 20)}, ${30 + Math.floor(_starRng() * 20)}%, ${60 + Math.floor(_starRng() * 30)}%)`,
+  });
+}
+
 /* ── Star particle background ── */
 function Stars() {
-  const rng = mulberry32(42);
-  const stars: { x: number; y: number; size: number; d: number; o: number; hue: string }[] = [];
-  for (let i = 0; i < 60; i++) {
-    stars.push({
-      x: rng() * 100,
-      y: rng() * 100,
-      size: rng() * 2 + 0.5,
-      d: rng() * 50 + 15,
-      o: rng() * 0.4 + 0.05,
-      hue: `hsl(${38 + Math.floor(rng() * 20)}, ${30 + Math.floor(rng() * 20)}%, ${60 + Math.floor(rng() * 30)}%)`,
-    });
-  }
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {stars.map((s, i) => (
+      {STAR_DATA.map((s, i) => (
         <motion.div
           key={i}
           className="absolute rounded-full"

@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, MapPin, Calendar } from "lucide-react";
+import { X, Calendar } from "lucide-react";
+import Image from "next/image";
 import type { TreePerson } from "@/lib/tree-layout";
 import { formatLifespan } from "@/lib/utils";
 
@@ -17,7 +18,8 @@ const genderColors = {
   default: { bg: "hsl(40, 12%, 88%)", ring: "hsl(40, 12%, 60%)", text: "hsl(40, 12%, 30%)" },
 };
 
-import type { Variants } from "framer-motion";
+
+
 
 const panelVariants = {
   hidden: { opacity: 0, x: 80, scale: 0.95 },
@@ -83,9 +85,11 @@ export default function PersonDetail({ person, onClose }: Props) {
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: "spring", stiffness: 300, damping: 12 }}
                 >
-                  <img
+                  <Image
                     src={person.photoUrl}
                     alt={person.firstName}
+                    width={56}
+                    height={56}
                     className="w-14 h-14 rounded-full object-cover"
                     style={{
                       border: `2.5px solid ${colors.ring}`,

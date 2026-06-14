@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from "react";
 import { Trash2 } from "lucide-react";
-import { toast } from "sonner";
 import { deletePerson } from "@/app/actions/members";
 
 export default function DeleteButton({ personId }: { personId: string }) {

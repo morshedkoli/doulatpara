@@ -94,7 +94,6 @@ export function buildTreeLayout(data: TreeData): { nodes: Node[]; edges: Edge[] 
 
   // Edges
   for (const edge of g.edges()) {
-    const isCouple = edge.v.startsWith("couple_") || edge.w.startsWith("couple_");
     const isPartnerToCouple =
       (edge.v.startsWith("p_") && edge.w.startsWith("couple_")) ||
       (edge.v.startsWith("couple_") && edge.w.startsWith("p_"));
